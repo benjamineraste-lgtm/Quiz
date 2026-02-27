@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#fff3e0; color:#333; }
+header { background:#ff9800; color:white; padding:20px; text-align:center; }
+nav { display:flex; justify-content:center; gap:15px; background:#fb8c00; padding:10px; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+main { max-width:600px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+h2 { margin-bottom:20px; }
+button { padding:10px 20px; margin-top:15px; background:#ff9800; color:white; border:none; border-radius:8px; cursor:pointer; }
+button:hover { background:#fb8c00; }
+@media (max-width:600px){ main { margin:20px 10px; padding:15px; } button { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Quiz Fun</h1>
+</header>
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="rules.html">Règles</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="results.html">Résultats</a>
+    <a href="about.html">À propos</a>
+</nav>
+<main>
+    <h2 id="question">Question</h2>
+    <div id="answers"></div>
+    <button id="next">Suivant</button>
+</main>
+
+<script>
+const quiz = [
+    {q:"Quelle est la capitale de la France ?", a:["Paris","Londres","Berlin","Madrid"], correct:0},
+    {q:"Combien de continents y a-t-il ?", a:["5","6","7","8"], correct:2},
+    {q:"Quelle planète est connue comme la planète rouge ?", a:["Mars","Vénus","Jupiter","Saturne"], correct:0},
+    {q:"Qui a écrit 'Les Misérables' ?", a:["Victor Hugo","Balzac","Zola","Molière"], correct:0},
+    {q:"Quel est le plus grand océan ?", a:["Atlantique","Pacifique","Indien","Arctique"], correct:1}
+];
+let current=0, score=0;
+
+function showQuestion(){
+    const q=document.getElementById('question');
+    const a=document.getElementById('answers');
+    q.textContent=quiz[current].q;
+    a.innerHTML='';
+    quiz[current].a.forEach((ans,i)=>{
+        const btn=document.createElement('button');
+        btn.textContent=ans;
+        btn.onclick=()=>{ if(i===quiz[current].correct) score++; current++; if(current<quiz.length){ showQuestion(); }else{ localStorage.setItem('score',score); window.location.href='results.html'; }};
+        a.appendChild(btn);
+        a.appendChild(document.createElement('br'));
+        a.appendChild(document.createElement('br'));
+    });
+}
+showQuestion();
+</script>
+</body>
+</html>

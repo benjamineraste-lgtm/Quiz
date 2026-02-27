@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résultats</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#e1f5fe; color:#333; }
+header { background:#0288d1; color:white; padding:20px; text-align:center; }
+nav { display:flex; justify-content:center; gap:15px; background:#0277bd; padding:10px; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+main { max-width:500px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center; }
+button { padding:12px 25px; margin-top:20px; background:#0288d1; color:white; border:none; border-radius:8px; cursor:pointer; }
+button:hover { background:#0277bd; }
+@media (max-width:600px){ main { margin:20px 10px; padding:15px; } button { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Résultats du Quiz</h1>
+</header>
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="rules.html">Règles</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="results.html">Résultats</a>
+    <a href="about.html">À propos</a>
+</nav>
+<main>
+    <h2 id="score">Votre score : </h2>
+    <p id="message"></p>
+    <button onclick="window.location.href='quiz.html'">Recommencer le Quiz</button>
+</main>
+<script>
+const score=localStorage.getItem('score')||0;
+document.getElementById('score').textContent="Votre score : "+score+"/5";
+const msg=document.getElementById('message');
+if(score==5){ msg.textContent="Excellent ! 🌟"; }
+else if(score>=3){ msg.textContent="Bien joué ! 👍"; }
+else{ msg.textContent="Essayez encore ! 💪"; }
+</script>
+</body>
+</html>

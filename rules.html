@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Règles du Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#eef2f3; color:#333; }
+header { background:#2196f3; color:white; padding:20px; text-align:center; }
+nav { display:flex; justify-content:center; gap:15px; background:#1976d2; padding:10px; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+main { max-width:600px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+ul { line-height:1.8; }
+button { margin-top:20px; padding:12px 25px; background:#2196f3; color:white; border:none; border-radius:8px; cursor:pointer; }
+button:hover { background:#1976d2; }
+@media (max-width:600px){ main { margin:20px 10px; padding:15px; } button { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Règles du Quiz</h1>
+</header>
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="rules.html">Règles</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="results.html">Résultats</a>
+    <a href="about.html">À propos</a>
+</nav>
+<main>
+    <h2>Comment jouer ?</h2>
+    <ul>
+        <li>Le quiz comporte 5 questions.</li>
+        <li>Chaque question a 4 choix possibles.</li>
+        <li>Choisissez la bonne réponse et cliquez sur "Suivant".</li>
+        <li>À la fin, votre score sera affiché.</li>
+        <li>Vous pouvez recommencer le quiz autant de fois que vous voulez !</li>
+    </ul>
+    <button onclick="window.location.href='quiz.html'">Commencer le Quiz</button>
+</main>
+</body>
+</html>
